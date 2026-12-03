@@ -173,7 +173,7 @@ def omarchy(*args):
         subprocess.run(["omarchy", *args], check=False, capture_output=True)
 
 
-def cmd_setup():
+def cmd_setup(message="Set up. Install the theme and switch to it with `babel-theme install`; settings are on the bar icon and in Style > Babel."):
     # a stable path to this checkout, wherever it lives (plugins folder, clone, ...)
     if SHARE.is_symlink() or SHARE.exists():
         if SHARE.is_symlink():
@@ -209,7 +209,7 @@ def cmd_setup():
         BIN.symlink_to(LIVE_LINK / "babel-theme")
     if current_theme() == "babel":
         run_hook("babel")
-    notify("Set up. Install the theme and switch to it with `babel-theme install`; settings are on the bar icon and in Style > Babel.")
+    notify(message)
 
 
 def cmd_uninstall():
@@ -288,7 +288,7 @@ def main(argv):
     if cmd == "setup":
         return cmd_setup()
     if cmd == "install":
-        cmd_setup()
+        cmd_setup("Babel is set up. Settings are on the bar icon and in Style > Babel.")
         if shutil.which("omarchy"):
             if not THEME_DIR.exists() and not Path("/usr/share/omarchy/themes/babel").exists():
                 subprocess.run(["omarchy", "theme", "install", THEME_URL], check=False)
